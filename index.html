@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>EHS英语领读卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; min-height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f5; }
+    
+    .header {
+      background: linear-gradient(135deg, #1499B0 0%, #0d7a8a 100%);
+      padding: 36px 20px 30px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+    
+    .intro {
+      padding: 18px 20px 6px;
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .list { padding: 12px 16px 24px; }
+    
+    .card {
+      display: block;
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:active {
+      transform: scale(.98);
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .card .accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+    .card .title-en {
+      font-size: 18px;
+      color: #333;
+      font-weight: 600;
+    }
+    .card .title-zh {
+      font-size: 13px;
+      color: #999;
+      margin-top: 3px;
+    }
+    .card .count {
+      display: inline-block;
+      background: #f0f7f8;
+      color: #1499B0;
+      font-size: 12px;
+      border-radius: 10px;
+      padding: 1px 10px;
+      margin-top: 8px;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #ccc;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>EHS Vocabulary</h1>
+  <p class="subtitle">点击进入词卡册 · 翻页学单词 · 喇叭听发音</p>
+  <span class="badge">📚 共 70+ 词 &nbsp;|&nbsp; 持续更新</span>
+</div>
+
+<p class="intro">👆 点击分类进入翻页学习，左右滑动切换卡片，点击「🔊 点我听发音」听标准美式/英式发音</p>
+
+<div class="list">
+  <a class="card" href="flipbook_1_职业健康.html">
+    <div class="accent" style="background:#1499B0;"></div>
+    <div class="title-en">Occupational Health</div>
+    <div class="title-zh">职业健康 · 10词</div>
+    <span class="count">职业病 · 人体工学 · 听力防护</span>
+  </a>
+
+  <a class="card" href="flipbook_2_安全管理.html">
+    <div class="accent" style="background:#e67e22;"></div>
+    <div class="title-en">Safety Management</div>
+    <div class="title-zh">安全管理 · 19词</div>
+    <span class="count">危险源辨识 · JSA · 安全文化</span>
+  </a>
+
+  <a class="card" href="flipbook_3_化学品安全.html">
+    <div class="accent" style="background:#e74c3c;"></div>
+    <div class="title-en">Chemical Safety</div>
+    <div class="title-zh">化学品安全 · 15词</div>
+    <span class="count">SDS · 泄漏 · 易燃液体 · 密闭空间</span>
+  </a>
+
+  <a class="card" href="flipbook_4_应急响应.html">
+    <div class="accent" style="background:#2ecc71;"></div>
+    <div class="title-en">Emergency Response</div>
+    <div class="title-zh">应急响应 · 15词</div>
+    <span class="count">应急预案 · 疏散 · 急救 · 气体检测</span>
+  </a>
+
+  <a class="card" href="flipbook_5_环境保护.html">
+    <div class="accent" style="background:#3498db;"></div>
+    <div class="title-en">Environmental Protection</div>
+    <div class="title-zh">环境保护 · 15词</div>
+    <span class="count">EIA · 废弃物 · 碳足迹 · 可持续发展</span>
+  </a>
+</div>
+
+<div class="footer">安全五点半 · EHS英语领读卡</div>
+
+</body>
+</html>

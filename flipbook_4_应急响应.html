@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>应急响应 · EHS英语领读卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    html, body, #r { height: 100%; overflow: hidden; }
+    body { background: #f5f5f5; }
+    .p { width: 100%; height: 100%; display: none; flex-direction: column; }
+    .p.a { display: flex; }
+    .cv { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); justify-content: center; align-items: center; text-align: center; padding: 30px; flex: 1; }
+    .cv .ct span { color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 2px; }
+    .cv .ce { font-size: 32px; color: #fff; font-weight: 700; margin-top: 6px; }
+    .cv .cs { font-size: 18px; color: rgba(255,255,255,.85); margin-top: 6px; }
+    .cv .gb { margin-top: 28px; background: #fff; color: #2ecc71; border: none; border-radius: 24px; padding: 12px 44px; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .cd { background: #fff; }
+    .dh { background: #2ecc71; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .dt { color: #fff; font-size: 15px; font-weight: 600; }
+    .dn { color: rgba(255,255,255,.7); font-size: 12px; }
+    .db { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 12px; overflow: auto; }
+    .de { font-size: 28px; color: #2ecc71; font-weight: 700; text-align: center; line-height: 1.3; }
+    .dc { font-size: 20px; color: #555; margin-top: 6px; font-weight: 500; }
+    .dp { margin: 16px 0 12px; background: #2ecc71; color: #fff; border: none; border-radius: 22px; padding: 10px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .dp.on { background: #27ae60; opacity: .7; }
+    .di { background: #f0f4f8; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; width: 100%; max-width: 360px; }
+    .di .en { color: #2ecc71; font-weight: 500; }
+    .dv { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 20px; width: 100%; max-width: 400px; }
+    .dv .ba { color: #888; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .dv button { background: #e8e8e8; border: none; border-radius: 16px; padding: 8px 22px; font-size: 13px; color: #555; cursor: pointer; }
+    .dv button:active { background: #ddd; }
+  </style>
+</head>
+<body>
+<div id="r"></div>
+<script>
+var D=[{"a":"应急预案","b":"Every site must have an emergency response plan.","c":"每个现场必须有应急预案。","d":"emergency response plan","f":"1"},{"a":"应急演练","b":"Conduct emergency drills at least twice a year.","c":"每年至少进行两次应急演练。","d":"emergency drill","f":"1"},{"a":"火灾报警","b":"Everyone must evacuate when the fire alarm sounds.","c":"火灾报警响起时所有人必须疏散。","d":"fire alarm","f":"1"},{"a":"集合点","b":"Report to the designated assembly point after evacuation.","c":"疏散后到指定集合点报到。","d":"assembly point","f":"1"},{"a":"急救","b":"First aid kits must be available in all work areas.","c":"所有工作区域须配备急救箱。","d":"first aid","f":"1"},{"a":"紧急疏散","b":"Emergency evacuation routes must be clearly marked.","c":"紧急疏散路线须清晰标识。","d":"emergency evacuation","f":"1"},{"a":"灭火器","b":"Know the location of fire extinguishers in your area.","c":"了解所在区域的灭火器位置。","d":"fire extinguisher","f":"1"},{"a":"应急响应小组","b":"The ERT is trained to handle onsite emergencies.","c":"应急响应小组受过处理现场紧急情况的培训。","d":"emergency response team","f":"1","g":"ERT"},{"a":"泄漏控制","b":"Spill control measures must be readily available.","c":"泄漏控制措施须随时可用。","d":"spill control","f":"1"},{"a":"医疗救助","b":"Seek medical assistance for any workplace injury.","c":"任何工作场所受伤都须寻求医疗救助。","d":"medical assistance","f":"1"},{"a":"疏散路线","b":"Evacuation routes must be kept clear at all times.","c":"疏散路线须始终保持畅通。","d":"evacuation route","f":"1"},{"a":"应急照明","b":"Emergency lighting activates when power fails.","c":"断电时应急照明自动启动。","d":"emergency lighting","f":"1"},{"a":"气体检测","b":"Use gas detectors before entering confined spaces.","c":"进入密闭空间前须使用气体检测仪。","d":"gas detection","f":"1"},{"a":"紧急关停","b":"Know the emergency shutdown procedure for equipment.","c":"了解设备的紧急关停程序。","d":"emergency shutdown","f":"1"},{"a":"危险品标识","b":"Hazmat placards identify hazardous materials during transport.","c":"危险品标识在运输中标识危险物质。","d":"hazmat placard","f":"1","g":"hazmat"},{"x":"Emergency Response","y":"应急响应"}], c=0, N=D.length, aud=null;
+
+function H(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function mk(i){
+  var o=D[i], R=document.getElementById('r');
+  if(!o.d){
+    R.innerHTML='<div class="p a cv"><div class="ct"><span>EHS VOCABULARY</span></div><div class="ce">'+o.x+'</div><div class="cs">'+o.y+'</div><button class="gb" onclick="s(1)">开始学习</button></div>';
+    return;
+  }
+  R.innerHTML='<div class="p a cd"><div class="dh"><span class="dt">'+o.y+'</span><span class="dn">'+(i)+'/'+(N-1)+'</span></div><div class="db"><div class="de">'+H(o.d)+'</div><div class="dc">'+H(o.a)+'</div><button class="dp" id="pb" onclick="play(\''+o.d.replace(/'/g,"\\'")+'\')">🔊 点我听发音</button><div class="di"><div class="en">📖 '+H(o.b)+'</div><br>'+H(o.c)+'</div></div><div class="dv"><span class="ba" onclick="history.back()">← 返回</span><button onclick="nx()">'+(i<N-1?'下一个 ✓':'完成 ✓')+'</button></div></div>';
+}
+function s(i){c=i;mk(i)}
+function nx(){c<N-1?s(c+1):history.back()}
+var sx=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;Math.abs(dx)>50&&(dx<0?nx():c>1?s(c-1):null)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft'&&c>1)s(c-1)});
+
+function play(w){
+  var it=D.find(function(x){return x.d===w});
+  var t=it&&it.f||1;
+  var a=it&&it.g!==undefined?it.g:w.toLowerCase().replace(/[()]/g,'').replace(/[\s-]+/g,' ');
+  if(!a){var btn=document.getElementById('pb');if(btn)btn.textContent='暂无音频';return;}
+  var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(a)+'&type='+t;
+  var btn=document.getElementById('pb');
+  if(aud){try{aud.pause();aud.currentTime=0}catch(e){}}
+  aud=new Audio(url);
+  if(btn){btn.className='dp on';btn.textContent='🔊 播放中...';}
+  aud.onended=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}};
+  aud.onerror=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}try{if(t===1){aud=new Audio(url.replace('type=1','type=2'));aud.play().catch(function(){})}}catch(e){}};
+  aud.play().catch(function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}});
+}
+s(0);
+</script>
+</body>
+</html>

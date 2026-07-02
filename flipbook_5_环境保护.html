@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>环境保护 · EHS英语领读卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    html, body, #r { height: 100%; overflow: hidden; }
+    body { background: #f5f5f5; }
+    .p { width: 100%; height: 100%; display: none; flex-direction: column; }
+    .p.a { display: flex; }
+    .cv { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); justify-content: center; align-items: center; text-align: center; padding: 30px; flex: 1; }
+    .cv .ct span { color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 2px; }
+    .cv .ce { font-size: 32px; color: #fff; font-weight: 700; margin-top: 6px; }
+    .cv .cs { font-size: 18px; color: rgba(255,255,255,.85); margin-top: 6px; }
+    .cv .gb { margin-top: 28px; background: #fff; color: #3498db; border: none; border-radius: 24px; padding: 12px 44px; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .cd { background: #fff; }
+    .dh { background: #3498db; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .dt { color: #fff; font-size: 15px; font-weight: 600; }
+    .dn { color: rgba(255,255,255,.7); font-size: 12px; }
+    .db { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 12px; overflow: auto; }
+    .de { font-size: 28px; color: #3498db; font-weight: 700; text-align: center; line-height: 1.3; }
+    .dc { font-size: 20px; color: #555; margin-top: 6px; font-weight: 500; }
+    .dp { margin: 16px 0 12px; background: #3498db; color: #fff; border: none; border-radius: 22px; padding: 10px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .dp.on { background: #2980b9; opacity: .7; }
+    .di { background: #f0f4f8; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; width: 100%; max-width: 360px; }
+    .di .en { color: #3498db; font-weight: 500; }
+    .dv { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 20px; width: 100%; max-width: 400px; }
+    .dv .ba { color: #888; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .dv button { background: #e8e8e8; border: none; border-radius: 16px; padding: 8px 22px; font-size: 13px; color: #555; cursor: pointer; }
+    .dv button:active { background: #ddd; }
+  </style>
+</head>
+<body>
+<div id="r"></div>
+<script>
+var D=[{"a":"环境保护","b":"Environmental protection is everyone's responsibility.","c":"环境保护是每个人的责任。","d":"environmental protection","f":"1"},{"a":"环境影响评价","b":"EIA must be conducted before project approval.","c":"项目批准前须进行环境影响评价。","d":"environmental impact assessment","f":"1","g":"EIA"},{"a":"废弃物管理","b":"Waste management follows reduce, reuse, recycle.","c":"废弃物管理遵循减量、复用、回收的层级。","d":"waste management","f":"1"},{"a":"废气排放","b":"Air emissions must comply with regulatory limits.","c":"废气排放须符合法规限值。","d":"air emission","f":"1"},{"a":"废水处理","b":"Wastewater must be treated before discharge.","c":"废水须经处理后方可排放。","d":"wastewater treatment","f":"1"},{"a":"危险废物","b":"Hazardous waste must be disposed of by licensed contractors.","c":"危险废物须由持证承包商处置。","d":"hazardous waste","f":"1"},{"a":"污染防治","b":"Pollution prevention is more effective than end-of-pipe treatment.","c":"污染防治比末端治理更有效。","d":"pollution prevention","f":"1"},{"a":"环境管理体系","b":"ISO 14001 specifies requirements for an EMS.","c":"ISO 14001规定了环境管理体系要求。","d":"environmental management system","f":"1","g":"EMS"},{"a":"碳足迹","b":"Reducing carbon footprint is a global priority.","c":"减少碳足迹是全球优先事项。","d":"carbon footprint","f":"1"},{"a":"可持续发展","b":"Sustainable development balances economic and environmental needs.","c":"可持续发展平衡经济与环境需求。","d":"sustainable development","f":"1"},{"a":"环境监测","b":"Regular environmental monitoring ensures compliance.","c":"定期环境监测确保合规。","d":"environmental monitoring","f":"1"},{"a":"土壤污染","b":"Soil contamination must be remediated.","c":"土壤污染须进行修复。","d":"soil contamination","f":"1"},{"a":"生物多样性","b":"Protect biodiversity during project development.","c":"项目开发过程中保护生物多样性。","d":"biodiversity","f":"1"},{"a":"节能减排","b":"Energy conservation reduces both cost and emissions.","c":"节能减排既降低成本又减少排放。","d":"energy conservation","f":"1"},{"a":"温室气体","b":"Greenhouse gas emissions must be reported annually.","c":"温室气体排放须每年报告。","d":"greenhouse gas","f":"1"},{"x":"Environmental Protection","y":"环境保护"}], c=0, N=D.length, aud=null;
+
+function H(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function mk(i){
+  var o=D[i], R=document.getElementById('r');
+  if(!o.d){
+    R.innerHTML='<div class="p a cv"><div class="ct"><span>EHS VOCABULARY</span></div><div class="ce">'+o.x+'</div><div class="cs">'+o.y+'</div><button class="gb" onclick="s(1)">开始学习</button></div>';
+    return;
+  }
+  R.innerHTML='<div class="p a cd"><div class="dh"><span class="dt">'+o.y+'</span><span class="dn">'+(i)+'/'+(N-1)+'</span></div><div class="db"><div class="de">'+H(o.d)+'</div><div class="dc">'+H(o.a)+'</div><button class="dp" id="pb" onclick="play(\''+o.d.replace(/'/g,"\\'")+'\')">🔊 点我听发音</button><div class="di"><div class="en">📖 '+H(o.b)+'</div><br>'+H(o.c)+'</div></div><div class="dv"><span class="ba" onclick="history.back()">← 返回</span><button onclick="nx()">'+(i<N-1?'下一个 ✓':'完成 ✓')+'</button></div></div>';
+}
+function s(i){c=i;mk(i)}
+function nx(){c<N-1?s(c+1):history.back()}
+var sx=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;Math.abs(dx)>50&&(dx<0?nx():c>1?s(c-1):null)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft'&&c>1)s(c-1)});
+
+function play(w){
+  var it=D.find(function(x){return x.d===w});
+  var t=it&&it.f||1;
+  var a=it&&it.g!==undefined?it.g:w.toLowerCase().replace(/[()]/g,'').replace(/[\s-]+/g,' ');
+  if(!a){var btn=document.getElementById('pb');if(btn)btn.textContent='暂无音频';return;}
+  var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(a)+'&type='+t;
+  var btn=document.getElementById('pb');
+  if(aud){try{aud.pause();aud.currentTime=0}catch(e){}}
+  aud=new Audio(url);
+  if(btn){btn.className='dp on';btn.textContent='🔊 播放中...';}
+  aud.onended=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}};
+  aud.onerror=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}try{if(t===1){aud=new Audio(url.replace('type=1','type=2'));aud.play().catch(function(){})}}catch(e){}};
+  aud.play().catch(function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}});
+}
+s(0);
+</script>
+</body>
+</html>

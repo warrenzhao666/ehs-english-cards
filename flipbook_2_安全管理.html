@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>安全管理 · EHS英语领读卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    html, body, #r { height: 100%; overflow: hidden; }
+    body { background: #f5f5f5; }
+    .p { width: 100%; height: 100%; display: none; flex-direction: column; }
+    .p.a { display: flex; }
+    .cv { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); justify-content: center; align-items: center; text-align: center; padding: 30px; flex: 1; }
+    .cv .ct span { color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 2px; }
+    .cv .ce { font-size: 32px; color: #fff; font-weight: 700; margin-top: 6px; }
+    .cv .cs { font-size: 18px; color: rgba(255,255,255,.85); margin-top: 6px; }
+    .cv .gb { margin-top: 28px; background: #fff; color: #e67e22; border: none; border-radius: 24px; padding: 12px 44px; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .cd { background: #fff; }
+    .dh { background: #e67e22; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .dt { color: #fff; font-size: 15px; font-weight: 600; }
+    .dn { color: rgba(255,255,255,.7); font-size: 12px; }
+    .db { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 12px; overflow: auto; }
+    .de { font-size: 28px; color: #e67e22; font-weight: 700; text-align: center; line-height: 1.3; }
+    .dc { font-size: 20px; color: #555; margin-top: 6px; font-weight: 500; }
+    .dp { margin: 16px 0 12px; background: #e67e22; color: #fff; border: none; border-radius: 22px; padding: 10px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .dp.on { background: #d35400; opacity: .7; }
+    .di { background: #f0f4f8; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; width: 100%; max-width: 360px; }
+    .di .en { color: #e67e22; font-weight: 500; }
+    .dv { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 20px; width: 100%; max-width: 400px; }
+    .dv .ba { color: #888; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .dv button { background: #e8e8e8; border: none; border-radius: 16px; padding: 8px 22px; font-size: 13px; color: #555; cursor: pointer; }
+    .dv button:active { background: #ddd; }
+  </style>
+</head>
+<body>
+<div id="r"></div>
+<script>
+var D=[{"a":"危险源辨识","b":"Hazard identification is the first step in risk management.","c":"危险源辨识是风险管理的第一步。","d":"hazard identification","f":"1"},{"a":"风险评估","b":"Conduct risk assessment before any new task.","c":"新任务前须进行风险评估。","d":"risk assessment","f":"1"},{"a":"作业许可","b":"All hot work requires a valid permit to work.","c":"所有动火作业须持有有效作业许可证。","d":"permit to work","f":"1"},{"a":"停工授权","b":"Stop Work Authority empowers workers to halt unsafe work.","c":"停工授权赋予员工停止不安全工作的权力。","d":"stop work authority","f":"1"},{"a":"变更管理","b":"All changes must follow change management procedures.","c":"所有变更须经变更管理程序。","d":"change management","f":"1"},{"a":"安全观察","b":"Safety observations help identify unsafe behaviors.","c":"安全观察有助识别不安全行为。","d":"safety observation","f":"1"},{"a":"事故调查","b":"Incident investigation identifies root causes.","c":"事故调查旨在找出根本原因。","d":"incident investigation","f":"1"},{"a":"安全检查","b":"Safety inspections should be done before shifts.","c":"每班次前应进行安全检查。","d":"safety inspection","f":"1"},{"a":"安全培训","b":"Regular safety training keeps employees informed.","c":"定期安全培训使员工保持警觉。","d":"safety training","f":"1"},{"a":"安全文化","b":"Safety culture reflects shared attitudes toward safety.","c":"安全文化反映对安全的共同态度。","d":"safety culture","f":"1"},{"a":"工作安全分析","b":"JSA breaks down tasks into safe steps.","c":"工作安全分析将任务分解为安全步骤。","d":"job safety analysis","f":"1","g":"JSA"},{"a":"纠正措施","b":"Each nonconformity requires a corrective action plan.","c":"每个不符合项都需要纠正行动计划。","d":"corrective action","f":"1"},{"a":"近失事件","b":"Report all near-misses to prevent future incidents.","c":"报告所有近失事件以防未来事故。","d":"near-miss","f":"1"},{"a":"安全委员会","b":"The safety committee meets monthly to review performance.","c":"安全委员会每月开会回顾绩效。","d":"safety committee","f":"1"},{"a":"安全管理体系","b":"ISO 45001 defines the safety management system standard.","c":"ISO 45001定义了安全管理体系标准。","d":"safety management system","f":"1"},{"a":"安全标志","b":"Safety signs must be clearly visible at all times.","c":"安全标志须始终清晰可见。","d":"safety sign","f":"1"},{"a":"个人防护装备","b":"PPE is the last line of defense.","c":"个人防护装备是最后一道防线。","d":"personal protective equipment","f":"1","g":"PPE"},{"a":"安全目标","b":"Set measurable safety objectives annually.","c":"每年设定可量化的安全目标。","d":"safety objective","f":"1"},{"a":"安全绩效","b":"Leading indicators measure proactive safety performance.","c":"领先指标衡量主动型安全绩效。","d":"safety performance","f":"1"},{"x":"Safety Management","y":"安全管理"}], c=0, N=D.length, aud=null;
+
+function H(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function mk(i){
+  var o=D[i], R=document.getElementById('r');
+  if(!o.d){
+    R.innerHTML='<div class="p a cv"><div class="ct"><span>EHS VOCABULARY</span></div><div class="ce">'+o.x+'</div><div class="cs">'+o.y+'</div><button class="gb" onclick="s(1)">开始学习</button></div>';
+    return;
+  }
+  R.innerHTML='<div class="p a cd"><div class="dh"><span class="dt">'+o.y+'</span><span class="dn">'+(i)+'/'+(N-1)+'</span></div><div class="db"><div class="de">'+H(o.d)+'</div><div class="dc">'+H(o.a)+'</div><button class="dp" id="pb" onclick="play(\''+o.d.replace(/'/g,"\\'")+'\')">🔊 点我听发音</button><div class="di"><div class="en">📖 '+H(o.b)+'</div><br>'+H(o.c)+'</div></div><div class="dv"><span class="ba" onclick="history.back()">← 返回</span><button onclick="nx()">'+(i<N-1?'下一个 ✓':'完成 ✓')+'</button></div></div>';
+}
+function s(i){c=i;mk(i)}
+function nx(){c<N-1?s(c+1):history.back()}
+var sx=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;Math.abs(dx)>50&&(dx<0?nx():c>1?s(c-1):null)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft'&&c>1)s(c-1)});
+
+function play(w){
+  var it=D.find(function(x){return x.d===w});
+  var t=it&&it.f||1;
+  var a=it&&it.g!==undefined?it.g:w.toLowerCase().replace(/[()]/g,'').replace(/[\s-]+/g,' ');
+  if(!a){var btn=document.getElementById('pb');if(btn)btn.textContent='暂无音频';return;}
+  var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(a)+'&type='+t;
+  var btn=document.getElementById('pb');
+  if(aud){try{aud.pause();aud.currentTime=0}catch(e){}}
+  aud=new Audio(url);
+  if(btn){btn.className='dp on';btn.textContent='🔊 播放中...';}
+  aud.onended=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}};
+  aud.onerror=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}try{if(t===1){aud=new Audio(url.replace('type=1','type=2'));aud.play().catch(function(){})}}catch(e){}};
+  aud.play().catch(function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}});
+}
+s(0);
+</script>
+</body>
+</html>

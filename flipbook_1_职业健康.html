@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>职业健康 · EHS英语领读卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    html, body, #r { height: 100%; overflow: hidden; }
+    body { background: #f5f5f5; }
+    .p { width: 100%; height: 100%; display: none; flex-direction: column; }
+    .p.a { display: flex; }
+
+    /* 封面 */
+    .cv { background: linear-gradient(135deg, #1499B0 0%, #0d7a8a 100%); justify-content: center; align-items: center; text-align: center; padding: 30px; flex: 1; }
+    .cv .ct span { color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 2px; }
+    .cv .ce { font-size: 32px; color: #fff; font-weight: 700; margin-top: 6px; }
+    .cv .cs { font-size: 18px; color: rgba(255,255,255,.85); margin-top: 6px; }
+    .cv .gb { margin-top: 28px; background: #fff; color: #1499B0; border: none; border-radius: 24px; padding: 12px 44px; font-size: 17px; font-weight: 700; cursor: pointer; }
+
+    /* 词卡 */
+    .cd { background: #fff; }
+    .dh { background: #1499B0; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .dt { color: #fff; font-size: 15px; font-weight: 600; }
+    .dn { color: rgba(255,255,255,.7); font-size: 12px; }
+    .db { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 12px; overflow: auto; }
+    .de { font-size: 28px; color: #1499B0; font-weight: 700; text-align: center; line-height: 1.3; }
+    .dc { font-size: 20px; color: #555; margin-top: 6px; font-weight: 500; }
+    .dp { margin: 16px 0 12px; background: #1499B0; color: #fff; border: none; border-radius: 22px; padding: 10px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .dp.on { background: #0d7a8a; opacity: .7; }
+    .di { background: #f0f4f8; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; width: 100%; max-width: 360px; }
+    .di .en { color: #1499B0; font-weight: 500; }
+    .dv { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 20px; width: 100%; max-width: 400px; }
+    .dv .ba { color: #888; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .dv button { background: #e8e8e8; border: none; border-radius: 16px; padding: 8px 22px; font-size: 13px; color: #555; cursor: pointer; }
+    .dv button:active { background: #ddd; }
+  </style>
+</head>
+<body>
+<div id="r"></div>
+<script>
+var D=[{"a":"职业病","b":"Workers must be protected from occupational diseases.","c":"工人必须受到保护，预防职业病。","d":"occupational disease","f":"1"},{"a":"人体工学","b":"Ergonomic assessments help prevent musculoskeletal disorders.","c":"人体工学评估有助于预防肌肉骨骼疾病。","d":"ergonomics","f":"1"},{"a":"听力保护","b":"Hearing protection is required in areas above 85 dB.","c":"超过85分贝的区域须佩戴听力保护。","d":"hearing protection","f":"1"},{"a":"呼吸防护","b":"Respiratory protection must be fit-tested annually.","c":"呼吸防护设备须每年进行密合度测试。","d":"respiratory protection","f":"1"},{"a":"健康监测","b":"Health surveillance programs monitor worker health over time.","c":"健康监测项目持续追踪工人健康状况。","d":"health surveillance","f":"1"},{"a":"职业卫生","b":"Occupational hygiene measures control workplace health hazards.","c":"职业卫生措施控制工作场所健康危害。","d":"occupational hygiene","f":"1"},{"a":"有毒物质","b":"Exposure to toxic substances must be minimized.","c":"有毒物质暴露须降至最低。","d":"toxic substance","f":"1"},{"a":"职业病诊断","b":"Early diagnosis of occupational diseases improves outcomes.","c":"职业病早期诊断可改善预后。","d":"diagnosis of occupational disease","f":"1"},{"a":"工作压力","b":"Work-related stress is a growing health concern.","c":"工作压力是日益受关注的健康问题。","d":"work-related stress","f":"1"},{"a":"轮班工作","b":"Shift work can disrupt circadian rhythms.","c":"轮班工作可能扰乱昼夜节律。","d":"shift work","f":"1"},{"x":"Occupational Health","y":"职业健康"}], c=0, N=D.length, aud=null;
+
+function H(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function mk(i){
+  var o=D[i], R=document.getElementById('r');
+  if(!o.d){
+    R.innerHTML='<div class="p a cv"><div class="ct"><span>EHS VOCABULARY</span></div><div class="ce">'+o.x+'</div><div class="cs">'+o.y+'</div><button class="gb" onclick="s(1)">开始学习</button></div>';
+    return;
+  }
+  R.innerHTML='<div class="p a cd"><div class="dh"><span class="dt">'+o.y+'</span><span class="dn">'+(i)+'/'+(N-1)+'</span></div><div class="db"><div class="de">'+H(o.d)+'</div><div class="dc">'+H(o.a)+'</div><button class="dp" id="pb" onclick="play(\''+o.d.replace(/'/g,"\\'")+'\')">🔊 点我听发音</button><div class="di"><div class="en">📖 '+H(o.b)+'</div><br>'+H(o.c)+'</div></div><div class="dv"><span class="ba" onclick="history.back()">← 返回</span><button onclick="nx()">'+(i<N-1?'下一个 ✓':'完成 ✓')+'</button></div></div>';
+}
+function s(i){c=i;mk(i)}
+function nx(){c<N-1?s(c+1):history.back()}
+var sx=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;Math.abs(dx)>50&&(dx<0?nx():c>1?s(c-1):null)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft'&&c>1)s(c-1)});
+
+function play(w){
+  var it=D.find(function(x){return x.d===w});
+  var t=it&&it.f||1;
+  var a=it&&it.g!==undefined?it.g:w.toLowerCase().replace(/[()]/g,'').replace(/[\s-]+/g,' ');
+  if(!a){var btn=document.getElementById('pb');if(btn)btn.textContent='暂无音频';return;}
+  var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(a)+'&type='+t;
+  var btn=document.getElementById('pb');
+  if(aud){try{aud.pause();aud.currentTime=0}catch(e){}}
+  aud=new Audio(url);
+  if(btn){btn.className='dp on';btn.textContent='🔊 播放中...';}
+  aud.onended=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}};
+  aud.onerror=function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}try{if(t===1){aud=new Audio(url.replace('type=1','type=2'));aud.play().catch(function(){})}}catch(e){}};
+  aud.play().catch(function(){if(btn){btn.className='dp';btn.textContent='🔊 点我听发音';}});
+}
+s(0);
+</script>
+</body>
+</html>
